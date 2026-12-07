@@ -1,0 +1,4 @@
+recursive-include tame_core/axgemm/cuda *.cpp *.cu *.h
+recursive-include axms *.txt *.v *.blif
+include tame_core/llm/hadamard_matrices.npz
+include LICENSE requirements-paper.txt

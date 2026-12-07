@@ -1,0 +1,324 @@
+{
+  "axms": [
+    "1KV9",
+    "1KVP",
+    "1L2H"
+  ],
+  "seed": 0,
+  "gammas": [
+    "0",
+    "1",
+    "3",
+    "30",
+    "inf"
+  ],
+  "fit_samples": 256,
+  "selection_samples": 1024,
+  "means": {
+    "auto": "78.32",
+    "gamma0": "75.46",
+    "scale": "20.52",
+    "bias": "75.72"
+  },
+  "packages": {
+    "torch": "2.3.0",
+    "torchvision": "0.18.0",
+    "numpy": "1.26.4",
+    "timm": "1.0.22",
+    "Pillow": "12.3.0"
+  },
+  "datasets": {
+    "train": {
+      "count": 100000,
+      "classes": 1000,
+      "inventory_sha256": "6b19740b07cf305b73b40fa7f9256f6cda5f333b066fa377946b3418ff199f82"
+    },
+    "val": {
+      "count": 50000,
+      "classes": 1000,
+      "inventory_sha256": "217b8d7cf23526386aad79faa00cef4560b21199295fe759573688e7907de04d"
+    }
+  },
+  "models": {
+    "deit-small": {
+      "label": "DeiT-small",
+      "id": "deit_small_patch16_224",
+      "pretrained_id": "deit_small_patch16_224.fb_in1k",
+      "fp32": "79.86",
+      "ptq": "79.35",
+      "rows": {
+        "1KV9": {
+          "auto": "77.76",
+          "gamma0": "75.85",
+          "scale": "0.20",
+          "bias": "77.57",
+          "gamma": "3",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/deit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        },
+        "1KVP": {
+          "auto": "76.63",
+          "gamma0": "75.84",
+          "scale": "0.16",
+          "bias": "75.57",
+          "gamma": "1",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/deit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        },
+        "1L2H": {
+          "auto": "77.05",
+          "gamma0": "76.98",
+          "scale": "72.73",
+          "bias": "76.57",
+          "gamma": "1",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/deit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        }
+      },
+      "weights": {
+        "filename": "model.safetensors",
+        "revision": "91327a9c99f98fe6b524cd4d397b7226b80e1365",
+        "sha256": "1e747b4a8d0df2cfbd3c450e8c97685d867448ab0c2ddbfb34b6885f5cb23e5b"
+      },
+      "pretrained_config": {
+        "hf_hub_id": "timm/deit_small_patch16_224.fb_in1k",
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "interpolation": "bicubic"
+      }
+    },
+    "deit-base": {
+      "label": "DeiT-base",
+      "id": "deit_base_patch16_224",
+      "pretrained_id": "deit_base_patch16_224.fb_in1k",
+      "fp32": "81.98",
+      "ptq": "81.48",
+      "rows": {
+        "1KV9": {
+          "auto": "79.88",
+          "gamma0": "76.72",
+          "scale": "0.10",
+          "bias": "79.89",
+          "gamma": "30",
+          "tame_seconds": 110,
+          "sources": {
+            "tests/reproduce/samples/deit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        },
+        "1KVP": {
+          "auto": "79.31",
+          "gamma0": "78.37",
+          "scale": "0.12",
+          "bias": "78.94",
+          "gamma": "1",
+          "tame_seconds": 111,
+          "sources": {
+            "tests/reproduce/samples/deit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        },
+        "1L2H": {
+          "auto": "80.24",
+          "gamma0": "80.13",
+          "scale": "74.15",
+          "bias": "79.89",
+          "gamma": "1",
+          "tame_seconds": 110,
+          "sources": {
+            "tests/reproduce/samples/deit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        }
+      },
+      "weights": {
+        "filename": "model.safetensors",
+        "revision": "b78cc5532a69df6bcad9c3a8d76653fd20b31ac6",
+        "sha256": "cd2da27b74ed7f68b599f16c77af3e1e80f01c75f9ad96029d22ce747a247e8e"
+      },
+      "pretrained_config": {
+        "hf_hub_id": "timm/deit_base_patch16_224.fb_in1k",
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "interpolation": "bicubic"
+      }
+    },
+    "vit-small": {
+      "label": "ViT-small",
+      "id": "vit_small_patch16_224",
+      "pretrained_id": "vit_small_patch16_224.augreg_in21k_ft_in1k",
+      "fp32": "81.38",
+      "ptq": "80.11",
+      "rows": {
+        "1KV9": {
+          "auto": "78.46",
+          "gamma0": "62.48",
+          "scale": "0.13",
+          "bias": "78.46",
+          "gamma": "inf",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/vit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        },
+        "1KVP": {
+          "auto": "74.65",
+          "gamma0": "72.56",
+          "scale": "0.17",
+          "bias": "59.20",
+          "gamma": "1",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/vit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        },
+        "1L2H": {
+          "auto": "75.19",
+          "gamma0": "75.19",
+          "scale": "65.10",
+          "bias": "64.66",
+          "gamma": "0",
+          "tame_seconds": 48,
+          "sources": {
+            "tests/reproduce/samples/vit-small/samples.json": "35e9b82af1998519bd541acef226149e5601d6551c435a3bd973997692cc8ad9"
+          }
+        }
+      },
+      "weights": {
+        "filename": "model.safetensors",
+        "revision": "7e2c55630205e1266030f18370f4c6ed1a514b52",
+        "sha256": "79c03c635cdfd798a364a9d8c4e5c0b7255b975ea2c9616046d4f77ab01435aa"
+      },
+      "pretrained_config": {
+        "hf_hub_id": "timm/vit_small_patch16_224.augreg_in21k_ft_in1k",
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "interpolation": "bicubic"
+      }
+    },
+    "vit-base": {
+      "label": "ViT-base",
+      "id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+      "pretrained_id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+      "fp32": "85.10",
+      "ptq": "84.52",
+      "rows": {
+        "1KV9": {
+          "auto": "78.57",
+          "gamma0": "72.46",
+          "scale": "0.01",
+          "bias": "77.79",
+          "gamma": "3",
+          "tame_seconds": 110,
+          "sources": {
+            "tests/reproduce/samples/vit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        },
+        "1KVP": {
+          "auto": "79.98",
+          "gamma0": "76.98",
+          "scale": "0.12",
+          "bias": "79.56",
+          "gamma": "1",
+          "tame_seconds": 110,
+          "sources": {
+            "tests/reproduce/samples/vit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        },
+        "1L2H": {
+          "auto": "82.08",
+          "gamma0": "81.95",
+          "scale": "33.26",
+          "bias": "80.55",
+          "gamma": "1",
+          "tame_seconds": 110,
+          "sources": {
+            "tests/reproduce/samples/vit-base/samples.json": "9ffcaa9e7dafcc2c47def998084f1e6b4fc739a06d4e902c89ec54c616a0554d"
+          }
+        }
+      },
+      "weights": {
+        "filename": "model.safetensors",
+        "revision": "063c6c38a5d8510b2e57df480445e94b231dad2c",
+        "sha256": "32aa17d6e17b43500f531d5f6dc9bc93e56ed8841b8a75682e1bb295d722405b"
+      },
+      "pretrained_config": {
+        "hf_hub_id": "timm/vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "input_size": [
+          3,
+          224,
+          224
+        ],
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "crop_pct": 0.9,
+        "crop_mode": "center",
+        "interpolation": "bicubic"
+      }
+    }
+  },
+  "provenance": {
+    "description": "Reference for tests/reproduce_table2_full.py. Expected values are Table II of the paper. The validation folder was rebuilt from Hugging Face ILSVRC/imagenet-1k (50,000 images, 1,000 classes); its inventory differs from the paper runs' copy (d3696dc5f720...), but the FP32 top-1 of all four models equals the paper runs' values to three decimals (81.380, 79.856, 81.980, 85.104).",
+    "sources_sha256": {
+      "paper Table II, tabs/vit_table.tex (review changes accepted)": "baf1ebab75cf2e948ee5a9c91c7d919ce864de23508ebf04cecb1a4d3fd91d18",
+      "paper run 260916-1710-reproduce, pretrained_configs.json": "e02179d4f8e4d4ffdcce97d935f02e1f1fc87daeabadc3765335d88576a80385",
+      "fp32_val_check.py output (RTX 4090 host)": "ca0f4ac3f9f1db66605d6843a8f17dc834f94f4369971b25f69183e4e92be267"
+    }
+  }
+}

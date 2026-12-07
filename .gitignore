@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.so
+build/
+*.egg-info/
+.pytest_cache/
+/tests/reproduce/*
+!/tests/reproduce/table2_full_reference.json
+!/tests/reproduce/table3_full_reference.json
+!/tests/reproduce/samples/
+!/tests/reproduce/imagenet/
+# The parent repository ignores *.gz; the subset list is data, so keep it.
+!/tests/reproduce/imagenet/subset100k_train.txt.gz

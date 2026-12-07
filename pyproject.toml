@@ -1,0 +1,40 @@
+[build-system]
+# setuptools 77 is the first version that reads the SPDX license fields below.
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tame-core"
+version = "0.1.0"
+description = "TAME: training-free approximate multiplier error compensation for transformer accelerators"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Chang Meng"}, {name = "Xiangfei Hu"}, {name = "Yuyang Ye"},
+           {name = "Nirvana Meratnia"}]
+requires-python = ">=3.10,<3.12"
+# Versions of the paper's runs; requirements-paper.txt pins every package.
+# fast-hadamard-transform (LLM rotations) needs a separate install, see README.
+dependencies = ["torch==2.3.0", "numpy==1.26.4", "ninja", "tqdm"]
+
+[project.optional-dependencies]
+llm = ["transformers==4.51.3", "datasets==2.14.6", "accelerate==1.8.1",
+       "pyarrow==20.0.0"]
+vit = ["timm==1.0.22", "torchvision==0.18.0", "pillow==12.3.0"]
+# Zero-shot accuracy for Table III (tests/reproduce_table3_full.py).
+eval = ["lm-eval @ git+https://github.com/EleutherAI/lm-evaluation-harness.git@9b0b15b1ccace3534ffbd13298c569869ce8eaf3"]
+
+[project.urls]
+Homepage = "https://github.com/changmg/TAME"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["tame_core*", "axms"]
+namespaces = true
+
+[tool.setuptools.package-data]
+tame_core = ["llm/hadamard_matrices.npz"]
+"tame_core.axgemm" = ["cuda/*.cpp", "cuda/*.cu", "cuda/*.h"]
+axms = ["*.txt", "*.v", "*.blif"]

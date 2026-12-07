@@ -1,0 +1,101 @@
+================================================================================
+  w8a8s_accum20b_ax: 8x8 Weight-Stationary Systolic Array
+  Signed W8A8, 20-bit Accumulation, Approximate Multiplier + TAME Bias
+================================================================================
+
+  TAME Bias Inputs (20b each; port psum_init_i, drawn as bias_i)
+  bias_i[0]    bias_i[1]    bias_i[2]           bias_i[7]
+     |            |            |        ...         |
+     v            v            v                    v
+   col 0        col 1        col 2               col 7
+
+               Partial sums flow DOWN (20b)
+               Activations flow RIGHT (8b)
+
+                    |            |            |                    |
+  input_i[0] -->[ PE(0,0) ]-->[ PE(0,1) ]-->[ PE(0,2) ]--> ... -->[ PE(0,7) ]--> right_o
+                    |            |            |                    |
+  input_i[1] -->[ PE(1,0) ]-->[ PE(1,1) ]-->[ PE(1,2) ]--> ... -->[ PE(1,7) ]--> right_o
+                    |            |            |                    |
+  input_i[2] -->[ PE(2,0) ]-->[ PE(2,1) ]-->[ PE(2,2) ]--> ... -->[ PE(2,7) ]--> right_o
+                    |            |            |                    |
+                   ...          ...          ...                  ...
+                    |            |            |                    |
+  input_i[7] -->[ PE(7,0) ]-->[ PE(7,1) ]-->[ PE(7,2) ]--> ... -->[ PE(7,7) ]--> right_o
+                    |            |            |                    |
+                    v            v            v                    v
+              result_o[0]  result_o[1]  result_o[2]         result_o[7]
+
+  result_o[j] = bias_i[j] + SUM_i( AM(act[i], w[i][j]) )
+
+
+================================================================================
+  PE Internal Architecture (Compile-Time Multiplier Selection)
+================================================================================
+
+                    up_i (20b)
+                      |
+                      v
+                 +-----------+
+  left_i (8b)-->|           |--> right_o (8b)
+                | weight(8b)|    (= left_i, registered)
+                |           |
+                |  ApxMult  |
+                |    +      |
+                |  Accum    |
+                 +-----------+
+                      |
+                      v
+                  down_o (20b)
+                  (registered)
+
+  Internal datapath:
+
+    left_i (8b) ---+ port A
+                   +--> [Multiplier] --> mult_res (16b)
+    weight (8b) ---+ port B                 |
+                                            v
+                                    sign-extend to 20b
+                                            |
+                                            v
+                                       +--------+
+                                       |   ADD  |<-- up_i (20b)
+                                       +--------+
+                                            |
+                                            v
+                                       down_o (20b)
+                                       (registered)
+
+  Operand order: the activation (left_i) drives port A and the weight port
+  B, so each PE computes AM(activation, weight) = the TAME LUT entry with the
+  activation as row. 1KVP, 1KVQ and 1KX5 are not commutative.
+
+  Multiplier Options (compile-time `define; the multipliers of Table I):
+  MAE = mean |AM(a,b) - a*b| over all 65,536 operand pairs (from the LUTs).
+  +------------------+--------+------------------------------------------+
+  | Define           |  MAE   | Module (file in ../multipliers/)         |
+  +------------------+--------+------------------------------------------+
+  | (none/default)   |   0    | Mult_8_8_signed (Mult_8_8_signed_WT_CL.v;|
+  |                  |        |   GenMul exact, Wallace tree + CLA)      |
+  | USE_mul8s_1KV9   |   4.25 | mul8s_1KV9 (EvoApprox8b)                 |
+  | USE_mul8s_1KVP   |  33.28 | mul8s_1KVP (EvoApprox8b)                 |
+  | USE_mul8s_1KVQ   |  36.54 | mul8s_1KVQ (EvoApprox8b)                 |
+  | USE_mul8s_1KX5   | 101.28 | mul8s_1KX5 (EvoApprox8b)                 |
+  | USE_mul8s_1L2H   |  53.33 | mul8s_1L2H (EvoApprox8b)                 |
+  +------------------+--------+------------------------------------------+
+
+
+================================================================================
+  Data Flow and Timing
+================================================================================
+
+  - Weights:      Stationary, loaded into each PE as combinational input
+  - Activations:  Flow left-to-right, registered at each PE (1 cycle/hop)
+  - Partial sums: Flow top-to-bottom, registered at each PE (1 cycle/hop)
+  - Bias:         Fed as initial partial sum at top of each column (row 0)
+                  Replaces the zero that would otherwise be the starting value
+  - Latency:      2*ARRAY_SIZE - 1 = 15 cycles for valid output
+
+  Differences from a plain exact W8A8 array:
+  1. psum_init_i port (bias_i above): TAME bias correction fed as initial partial sum
+  2. Compile-time multiplier selection via `ifdef for approximate computing
