@@ -29,28 +29,6 @@ Exhibition (DATE), 2027.](docs/Meng_Hu_Ye_Meratnia_TAME%20Training-Free%20Approx
 
 TODO(release): arXiv link and DATE 2027 DOI.
 
-## Overview
-
-TAME starts from a model with signed 8-bit weights and activations (W8A8)
-after post-training quantization (PTQ). The table maps the paper to the
-code.
-
-| Paper | Code |
-|---|---|
-| Sec. II, approximate GEMM | `tame_core/axgemm/gemm.py`, `tame_core/axgemm/cuda/signed_lut_gemm.cu` |
-| Eq. 1, compensated accumulator $\alpha A + \beta$ | `Correction` in `tame_core/calibration.py` |
-| Eqs. 2 and 3, least-squares fit | `Moments.update` and `Moments.solve` with $\gamma = 0$ |
-| Eqs. 4 and 5, regularized fit with $\lambda = \gamma \cdot \operatorname{median} \operatorname{Var}$ | `Moments.solve` |
-| Sec. III-B, block-sequential calibration | `calibrate` in `tame_core/llm/calibration.py` and `tame_core/vit/calibration.py` |
-| Sec. III-C, choice of $\gamma$ | `_run_calibration` in `tame_core/llm/main.py` and `tame_core/vit/main.py` |
-| Eq. 6, folding $\alpha$ and $\beta$ into the datapath | `fold_correction` in `tame_core/calibration.py`, `AxMLayerBase.forward` in `tame_core/axm_layer.py` |
-| Eq. 7, rounding of the integer bias $B$ | `fold_correction` |
-| Sec. IV-B, $B$ as the initial partial sum | `hardware/rtl/w8a8s_accum20b_ax/PE.v`, `Systolic_array.v` |
-| Table I, the multipliers | `axms/`, `hardware/rtl/multipliers/` |
-| Table II, ViTs on ImageNet | `tests/reproduce_table2_full.py`, with the ImageNet folders from `tests/build_imagenet.py` |
-| Table III, LLMs | `tests/reproduce_table3_full.py` |
-| W8A8 PTQ baselines | `tame_core/llm/ptq.py` with QuaRot and GPTQ, `tame_core/vit/ptq.py` with GPTAQ, `tame_core/ptq_math.py`, `tame_core/quantization.py` |
-
 ## Download
 
 ```bash
@@ -189,7 +167,7 @@ weight clipping.
 | PTQ data | 128 WikiText-2 windows | 128 ImageNet training images |
 | Models | Llama and Qwen3 from Hugging Face | timm `VisionTransformer` models, which include DeiT. timm EVA models are rejected. |
 
-## Reproducing Tables II and III
+## Reproducing Tables II and III of Our Paper
 
 Each table has a runner in `tests/`, and both runners work the same way.
 
@@ -286,21 +264,6 @@ for each multiplier, runs TAME, TAME with $\gamma = 0$, the scale-only fit
 and the bias-only fit on the fitting and selection images listed in
 `tests/reproduce/samples/`. The report is `tests/reproduce/TABLE_II_full.md`,
 and the rows are in `tests/reproduce/table2/`.
-
-## Citation
-
-If you use TAME in your research, please cite the paper.
-
-```bibtex
-@inproceedings{meng2027tame,
-  title     = {{TAME}: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators},
-  author    = {Meng, Chang and Hu, Xiangfei and Ye, Yuyang and Meratnia, Nirvana},
-  booktitle = {Design, Automation \& Test in Europe Conference \& Exhibition (DATE)},
-  year      = {2027}
-}
-```
-
-TODO(release): add the arXiv identifier and the DOI to this entry.
 
 ## Acknowledgment
 
